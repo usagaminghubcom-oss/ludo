@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#4c1d95">
+<meta name="description" content="Boy Ludo — 3D-style classic Ludo with coins, gems, daily spin, shop, leaderboard, friends, bots and private rooms. Marathi and English.">
+<title>Boy Ludo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f8f3e7'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%230f172a'/%3E%3Ccircle cx='44' cy='20' r='6' fill='%230f172a'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%230f172a'/%3E%3Ccircle cx='20' cy='44' r='6' fill='%230f172a'/%3E%3Ccircle cx='44' cy='44' r='6' fill='%230f172a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" data-apptheme="purple">
+  <header id="hud">
+    <button type="button" id="backBtn" class="icon-btn hidden" aria-label="मागे" data-ico="back"></button>
+    <div class="brand">
+      <span class="brand-boy" id="brandBoy"></span>
+      <span class="brand-name">Boy <b>Ludo</b></span>
+    </div>
+    <div class="hud-right">
+      <span class="wallet coin" id="coinPill"><i data-ico="coin"></i><b id="coinCount">500</b></span>
+      <span class="wallet gem" id="gemPill"><i data-ico="gem"></i><b id="gemCount">30</b></span>
+    </div>
+  </header>
+
+  <main id="screen">
+    <!-- ===== HOME ===== -->
+    <section id="tabHome" class="tab">
+      <div class="home-tools">
+        <div class="lang-toggle" role="group" aria-label="भाषा">
+          <button type="button" data-lang="mr">मराठी</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <button type="button" id="soundBtn" class="icon-btn small" data-i18n-aria="soundLabel"></button>
+        <button type="button" id="settingsBtn" class="icon-btn small" data-i18n-aria="settings" data-ico="gear"></button>
+      </div>
+
+      <div class="hero">
+        <span class="deco c1" data-ico="coin"></span>
+        <span class="deco c2" data-ico="coin"></span>
+        <span class="deco g1" data-ico="gem"></span>
+        <span class="deco g2" data-ico="gem"></span>
+        <div class="hero-boy" id="heroBoy"></div>
+        <div class="hero-text">
+          <h1 class="logo-title">BOY <span>LUDO</span></h1>
+          <p class="hero-sub" data-i18n="heroSub"></p>
+          <div class="hero-hi" id="greetText"></div>
+        </div>
+      </div>
+
+      <div class="spin-card">
+        <span class="mini-wheel" aria-hidden="true"></span>
+        <div class="spin-card-info">
+          <b data-i18n="dailySpin"></b>
+          <span id="spinStatus" class="small muted"></span>
+        </div>
+        <button type="button" id="openSpin" class="btn gold small" data-i18n="spinGo"></button>
+      </div>
+
+      <div class="section-title" data-i18n="playModes"></div>
+      <div class="modes">
+        <button type="button" class="mode-card m-classic" data-mode="classic">
+          <span class="mode-ico" data-ico="ludo"></span>
+          <span class="mode-name" data-i18n="modeClassic"></span>
+          <span class="mode-sub" data-i18n="modeClassicSub"></span>
+          <span class="mode-reward" data-i18n="modeClassicRw"></span>
+        </button>
+        <button type="button" class="mode-card m-quick" data-mode="quick">
+          <span class="mode-ico" data-ico="bolt"></span>
+          <span class="mode-name" data-i18n="modeQuick"></span>
+          <span class="mode-sub" data-i18n="modeQuickSub"></span>
+          <span class="mode-reward" data-i18n="modeQuickRw"></span>
+        </button>
+        <button type="button" class="mode-card m-multi" data-mode="multi">
+          <span class="mode-ico" data-ico="friends"></span>
+          <span class="mode-name" data-i18n="modeMulti"></span>
+          <span class="mode-sub" data-i18n="modeMultiSub"></span>
+          <span class="mode-reward" data-i18n="modeMultiRw"></span>
+        </button>
+        <button type="button" class="mode-card m-room" data-mode="room">
+          <span class="mode-ico" data-ico="lock"></span>
+          <span class="mode-name" data-i18n="modeRoom"></span>
+          <span class="mode-sub" data-i18n="modeRoomSub"></span>
+          <span class="mode-reward" data-i18n="modeRoomRw"></span>
+        </button>
+      </div>
+      <div class="credit">Made by <b>Rohan Thakare</b></div>
+    </section>
+
+    <!-- ===== SHOP ===== -->
+    <section id="tabShop" class="tab hidden">
+      <h2 class="tab-title" data-i18n="navShop"></h2>
+      <div class="seg" id="shopSeg">
+        <button type="button" data-cat="dice" class="active" data-i18n="catDice"></button>
+        <button type="button" data-cat="tokens" data-i18n="catTokens"></button>
+        <button type="button" data-cat="boards" data-i18n="catBoards"></button>
+      </div>
+      <div id="shopGrid" class="shop-grid"></div>
+    </section>
+
+    <!-- ===== LEADERBOARD ===== -->
+    <section id="tabRanks" class="tab hidden">
+      <h2 class="tab-title" data-i18n="navRanks"></h2>
+      <p class="tab-note" data-i18n="ranksNote"></p>
+      <div id="rankList" class="rank-list"></div>
+    </section>
+
+    <!-- ===== FRIENDS ===== -->
+    <section id="tabFriends" class="tab hidden">
+      <h2 class="tab-title" data-i18n="navFriends"></h2>
+      <p class="tab-note" data-i18n="friendsNote"></p>
+      <div class="add-row">
+        <input id="friendInput" class="txt-input" maxlength="16" data-i18n-ph="friendPh" autocomplete="off">
+        <button type="button" id="friendAdd" class="btn gold small" data-i18n="add"></button>
+      </div>
+      <div id="friendList" class="friend-list"></div>
+    </section>
+
+    <!-- ===== PROFILE ===== -->
+    <section id="tabProfile" class="tab hidden">
+      <div class="profile-head">
+        <div class="avatar-big" id="profileBoy"></div>
+        <div class="profile-info">
+          <div class="profile-name-row"><b id="profileName"></b><button type="button" id="editNameBtn" class="mini-btn" data-i18n="edit"></button></div>
+          <div class="level-row"><span id="levelChip" class="chip gold"></span><span id="xpText" class="small muted"></span></div>
+          <div class="xpbar"><i id="xpFill"></i></div>
+        </div>
+      </div>
+      <div class="edit-row hidden" id="nameEditRow">
+        <input id="nameInput" class="txt-input" maxlength="14" autocomplete="off">
+        <button type="button" id="nameSave" class="btn gold small" data-i18n="save"></button>
+      </div>
+      <div class="section-title small" data-i18n="myChips"></div>
+      <div class="chips" id="badgeChips"></div>
+      <div class="section-title small" data-i18n="myStats"></div>
+      <div class="stats-grid" id="statsGrid"></div>
+    </section>
+
+    <!-- ===== PRIVATE ROOM ===== -->
+    <section id="screenRoom" class="tab hidden">
+      <h2 class="tab-title" data-i18n="privRoom"></h2>
+      <div id="roomBody"></div>
+    </section>
+
+    <!-- ===== GAME SETUP (seats: you / friends / bots) ===== -->
+    <section id="screenSetup" class="tab hidden">
+      <h2 class="tab-title" id="setupTitle"></h2>
+      <div id="setupBody"></div>
+    </section>
+
+    <!-- ===== SETTINGS ===== -->
+    <section id="screenSettings" class="tab hidden">
+      <h2 class="tab-title" data-i18n="settings"></h2>
+      <div id="settingsBody"></div>
+    </section>
+
+    <!-- ===== GAME ===== -->
+    <section id="screenGame" class="hidden">
+      <div class="game-top">
+        <span id="gameModeChip" class="chip"></span>
+        <div id="playersRow" class="players-row"></div>
+      </div>
+      <div id="boardWrap">
+        <div id="board">
+          <div id="yards"></div>
+          <div id="grid"></div>
+          <div class="center"><span class="center-star" aria-hidden="true">★</span></div>
+          <div id="tokens"></div>
+        </div>
+      </div>
+      <footer id="gameFoot">
+        <div class="turn-box">
+          <div class="turn-line"><span id="turnDot" class="turn-dot"></span><span id="turnText"></span></div>
+          <div id="hintText" class="hint"></div>
+        </div>
+        <button type="button" id="restartBtn" class="icon-btn small round" data-i18n-aria="newGame" data-ico="refresh"></button>
+        <button type="button" id="diceBtn" class="die" data-skin="classic" aria-label="फासा टाका" disabled>
+          <span class="die-cube" id="dieCube"></span>
+        </button>
+      </footer>
+    </section>
+  </main>
+
+  <nav id="tabbar">
+    <button type="button" class="tabbtn active" data-tab="home"><i class="ticon" data-ico="home"></i><span data-i18n="navHome"></span></button>
+    <button type="button" class="tabbtn" data-tab="shop"><i class="ticon" data-ico="shop"></i><span data-i18n="navShop"></span></button>
+    <button type="button" class="tabbtn" data-tab="ranks"><i class="ticon" data-ico="trophy"></i><span data-i18n="navRanks"></span></button>
+    <button type="button" class="tabbtn" data-tab="friends"><i class="ticon" data-ico="friends"></i><span data-i18n="navFriends"></span></button>
+    <button type="button" class="tabbtn" data-tab="profile"><i class="ticon" data-ico="user"></i><span data-i18n="navProfile"></span></button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ===== DAILY SPIN ===== -->
+  <div id="spinOverlay" class="overlay hidden">
+    <div class="sheet spin-sheet">
+      <div class="sheet-head">
+        <b data-i18n="dailySpin"></b>
+        <button type="button" id="spinClose" class="icon-btn small" aria-label="बंद करा" data-ico="x"></button>
+      </div>
+      <p class="sheet-note" data-i18n="spinNote"></p>
+      <div class="wheel-box">
+        <span class="wheel-pointer" aria-hidden="true"></span>
+        <div class="wheel" id="wheel"><div class="wheel-rot" id="wheelRot"></div></div>
+      </div>
+      <div id="spinResult" class="spin-result"></div>
+      <button type="button" id="spinBtn" class="btn gold" data-i18n="spinBtn"></button>
+    </div>
+  </div>
+
+  <!-- ===== CONFIRM ===== -->
+  <div id="confirmModal" class="overlay dim hidden">
+    <div class="dialog">
+      <p id="confirmText"></p>
+      <div class="dialog-btns">
+        <button type="button" id="confirmNo" class="btn ghost small" data-i18n="no"></button>
+        <button type="button" id="confirmYes" class="btn gold small" data-i18n="yes"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RULES ===== -->
+  <div id="rulesModal" class="overlay dim hidden">
+    <div class="dialog rules-dialog">
+      <h2 data-i18n="rules"></h2>
+      <ul id="rulesList"></ul>
+      <button type="button" id="rulesClose" class="btn gold small" data-i18n="close"></button>
+    </div>
+  </div>
+
+  <!-- ===== WINNER / WIN COINS ===== -->
+  <div id="winnerModal" class="overlay hidden">
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
+    <div class="winner-card">
+      <div class="winner-ava" id="winnerAva"></div>
+      <div class="winner-kicker" data-i18n="winnerKicker"></div>
+      <div id="winnerName" class="winner-name"></div>
+      <div class="reward-row">
+        <span class="reward r-coin"><i data-ico="coin"></i><b id="winCoins">+0</b></span>
+        <span class="reward r-gem" id="winGemWrap"><i data-ico="gem"></i><b id="winGems">+0</b></span>
+      </div>
+      <div id="winBreak" class="win-break"></div>
+      <button type="button" id="btnAgain" class="btn gold" data-i18n="playAgain"></button>
+      <button type="button" id="btnHome" class="btn ghost" data-i18n="goHome"></button>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
