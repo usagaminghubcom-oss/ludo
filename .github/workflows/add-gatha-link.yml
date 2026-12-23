@@ -1,0 +1,37 @@
+name: Add Gatha link to home footer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch index.html
+        run: |
+          python3 - <<'PY'
+          p = 'index.html'
+          s = open(p, encoding='utf-8').read()
+          old = '<div class="credit">Made by <b>Rohan Thakare</b></div>'
+          new = '<div class="credit">Made by <b>Rohan Thakare</b> · <a href="https://usagaminghubcom-oss.github.io/tukaram-gatha/" style="color:inherit;text-decoration:underline">तुकाराम महाराज गाथा</a></div>'
+          if 'tukaram-gatha' in s:
+              print('link already present')
+          elif old in s:
+              s = s.replace(old, new, 1)
+              open(p, 'w', encoding='utf-8').write(s)
+              print('patched')
+          else:
+              raise SystemExit('credit line not found')
+          PY
+      - name: Commit
+        run: |
+          if git diff --quiet; then echo "no change"; exit 0; fi
+          git config user.name "usagaminghubcom-oss"
+          git config user.email "usagaminghub.com@gmail.com"
+          git add index.html
+          git commit -m "Home footer: link to Tukaram Maharaj Gatha site"
+          git push
